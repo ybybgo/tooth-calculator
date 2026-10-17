@@ -285,6 +285,10 @@ ul.src{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;fon
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
+// 방문자 측정(GoatCounter) 이벤트. 스크립트가 없거나 막혀도 아무 일도 안 한다
+function gcTrack(p, t){ try { window.goatcounter && goatcounter.count && goatcounter.count({path:p, title:t, event:true}); } catch (e) {} }
+</script>
+<script>
 /* ---------- 데이터 ----------
    mu: 자료 종합 평균 시기(개월) = 종합 구간의 가운데. sd: 한국 조사 표준편차(개월).
    order: 나오는 순서. jaw/idx: 도식 위치. */
@@ -511,6 +515,7 @@ function saveBlob(blob){
 }
 function needLib(){ if (typeof html2canvas !== 'function'){ toast('이미지를 만들 수 없어요. 화면을 캡처해 주세요'); return true; } return false; }
 function shareImage(){
+  gcTrack('tooth/share-image', '이미지 공유');
   if (needLib()) return;
   var text = '아기 이빨🦷, 언제 어디서부터 나? 첫 이🦷 계산기 @youbean.ko ' + SHARE_URL;
   function fallback(blob){
@@ -535,6 +540,7 @@ function toast(msg){
   clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.hidden = true; }, 2600);
 }
 function shareLink(){
+  gcTrack('tooth/share-link', '링크 공유');
   var data = {title:'우리 아가 첫 이🦷 계산기', text:'아기 이빨🦷, 언제 어디서부터 나? 첫 이 난 개월수만 넣으면 계산해 줘요', url:SHARE_URL};
   if (navigator.share){
     navigator.share(data).catch(function(e){ if (e && e.name !== 'AbortError') copyLink(); });
@@ -630,6 +636,7 @@ function calcDate(){
   document.getElementById('form').addEventListener('submit', function(e){ e.preventDefault(); });
 
   function showResult(){
+    gcTrack('tooth/result', '결과 보기');
     state.touched = true; render();
     var chrome = document.querySelectorAll('.chrome');
     for (var i = 0; i < chrome.length; i++) chrome[i].hidden = true;
@@ -668,5 +675,6 @@ function calcDate(){
 })();
 </script>
 
+<script data-goatcounter="https://youbeanko.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
